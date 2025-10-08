@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NULISA™ Assay Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="navigator-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="app-container">
+            <!-- App Header -->
+            <header class="app-header">
+                <div class="app-logo">
+                    <img src="https://alamarbio.com/wp-content/uploads/2020/10/AlamarDropLogo_4c.png" alt="Alamar Biosciences" class="company-logo">
+                </div>
+                <div class="app-title">
+                    <h1>NULISA™ Assay Explorer</h1>
+                    <p>Research multiplex panels and singleplex assays</p>
+                </div>
+                <div class="app-actions">
+                    <!-- Actions removed for cleaner interface -->
+                </div>
+            </header>
+
+            <!-- Assay Filters -->
+            <div class="panel-filters">
+                <div class="filter-group">
+                    <label>Assay Type:</label>
+                    <select id="assayTypeFilter" class="filter-select">
+                        <option value="all">All Types</option>
+                        <option value="multiplex">Multiplex Panels</option>
+                        <option value="singleplex">Singleplex Assays</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Therapeutic Area:</label>
+                    <select id="areaFilter" class="filter-select">
+                        <option value="all">All Areas</option>
+                        <option value="cns">Neurology</option>
+                        <option value="cardiology">Cardiology</option>
+                        <option value="oncology">Oncology</option>
+                        <option value="immunology">Immunology</option>
+                        <option value="infectious">Infectious Disease</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Sort by:</label>
+                    <select id="sortPanels" class="filter-select">
+                        <option value="alphabetical">Alphabetical</option>
+                        <option value="newest" selected>Recently Added</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <button class="action-btn secondary compact" id="comparePanels" disabled>
+                        <i class="fas fa-balance-scale"></i>
+                        Compare (0)
+                    </button>
+                </div>
+                <div class="filter-group">
+                    <button class="action-btn clear-selection compact" id="clearSelection" disabled>
+                        <i class="fas fa-times"></i>
+                        Clear
+                    </button>
+                </div>
+            </div>
+
+            <!-- Available Assays -->
+            <div class="panels-list" id="panelsGrid">
+                <!-- Assays will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Panel Comparison Modal -->
+        <div class="modal" id="comparisonModal" style="display: none;">
+            <div class="modal-content comparison-modal-content">
+                <div class="modal-header">
+                    <h2>Panel Comparison</h2>
+                    <button class="modal-close" id="closeComparison">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="comparison-grid" id="comparisonGrid">
+                        <!-- Comparison content will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="navigator-script.js"></script>
+</body>
+</html>

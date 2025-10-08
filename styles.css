@@ -1,0 +1,1280 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+.app-wrapper {
+    background: #f1f5f9;
+    min-height: 100vh;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+    border: 1px solid #e2e8f0;
+    max-width: 1000px;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Header */
+.header {
+    background: white;
+    color: #1f2937;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.header-center {
+    flex: 1;
+    text-align: center;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.company-logo {
+    height: 40px;
+    width: auto;
+    flex-shrink: 0;
+}
+
+.brand-text {
+    flex: 1;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+}
+
+.back-to-navigator {
+    background: #f3f4f6;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.back-to-navigator:hover {
+    background: #e5e7eb;
+    border-color: #9ca3af;
+}
+
+.logo-section h1,
+.brand-text h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: #1f2937;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    font-weight: 400;
+    margin: 0;
+    color: #374151;
+}
+
+.header-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.action-btn {
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.action-btn.secondary {
+    background: #f3f4f6;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+}
+
+.action-btn.secondary:hover {
+    background: #e5e7eb;
+    border-color: #9ca3af;
+}
+
+.action-btn.download-annotations {
+    background: #059669;
+    color: white;
+    border: 1px solid #059669;
+}
+
+.action-btn.download-annotations:hover {
+    background: #047857;
+    border-color: #047857;
+}
+
+
+/* Search and Filter Bar */
+.search-filter-bar {
+    padding: 1.5rem 2rem;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.search-container {
+    position: relative;
+    flex: 1;
+    min-width: 300px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+.filter-container {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+#categoryFilter {
+    padding: 0.75rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: white;
+    cursor: pointer;
+}
+
+.filter-toggle {
+    padding: 0.75rem 1rem;
+    background: #f1f5f9;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.filter-toggle:hover {
+    background: #e2e8f0;
+}
+
+.filter-toggle.active {
+    background: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+}
+
+/* Advanced Filters */
+.advanced-filters {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+}
+
+.filter-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.filter-group label {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: block;
+    color: #374151;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.checkbox-group label {
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+/* Main Content Sections */
+.pathology-categories,
+.neuron-diagram-section,
+.all-biomarkers {
+    padding: 1.5rem;
+}
+
+.pathology-categories h2,
+.neuron-diagram-section h2,
+.all-biomarkers h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #1f2937;
+    font-weight: 600;
+}
+
+/* Interactive Neuron Diagram */
+.neuron-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.neuron-container-full {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.neuron-image {
+    position: relative;
+    background: #f9fafb;
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+}
+
+.neuron-image-full {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(100deg, rgba(255, 205, 0, 1) 0%, rgba(247, 222, 157, 1) 49%, rgba(255, 205, 0, 1) 100%);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+}
+
+.neuron-image img,
+.neuron-image-full img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.neuron-instructions {
+    text-align: center;
+    padding: 1rem;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.neuron-instructions h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.neuron-instructions p {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+.pathology-hotspot .hotspot-label {
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 20;
+}
+
+.pathology-hotspot:hover .hotspot-label {
+    opacity: 1;
+}
+
+.pathology-info-panel {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1.5rem;
+    min-height: 200px;
+    display: none;
+}
+
+.pathology-info-panel.active {
+    display: block;
+}
+
+.pathology-hotspot.selected {
+    background: #1e40af;
+    transform: scale(1.3);
+    z-index: 15;
+}
+
+.selected-indicator {
+    font-size: 0.8rem;
+    color: #059669;
+    font-weight: 600;
+}
+
+.hotspot {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #3b82f6;
+    border: 3px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.hotspot:hover {
+    background: #1e40af;
+    transform: scale(1.2);
+    z-index: 10;
+}
+
+.hotspot-number {
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* Text-based hotspots for pathology names */
+.text-hotspot {
+    width: auto;
+    height: auto;
+    min-width: 80px;
+    min-height: 32px;
+    border-radius: 16px;
+    padding: 6px 12px;
+    background: #3b82f6;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.text-hotspot:hover {
+    background: #1e40af;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.text-hotspot.selected {
+    background: #1e40af;
+    transform: scale(1.05);
+    z-index: 15;
+}
+
+.hotspot-text {
+    color: white;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-align: center;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+.neuron-info-panel {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1.5rem;
+    min-height: 200px;
+}
+
+.info-content h3 {
+    font-size: 1rem;
+    color: #1f2937;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.info-content p {
+    color: #6b7280;
+    line-height: 1.5;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.biomarker-associations {
+    margin-top: 1rem;
+}
+
+.biomarker-associations h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.association-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.association-tag {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.association-tag:hover {
+    background: #bfdbfe;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.category-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.category-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.category-card.amyloid-tau {
+    border-left: 4px solid #dc2626;
+}
+
+.category-card.synuclein-synaptic {
+    border-left: 4px solid #d97706;
+}
+
+.category-card.vascular-metabolism {
+    border-left: 4px solid #059669;
+}
+
+.category-card.neurodegeneration {
+    border-left: 4px solid #7c3aed;
+}
+
+.category-card.inflammation {
+    border-left: 4px solid #0891b2;
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.category-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.biomarker-count {
+    font-size: 0.8rem;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.category-biomarkers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.biomarker-tag {
+    background: #f8fafc;
+    color: #475569;
+    padding: 0.25rem 0.75rem;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid #e2e8f0;
+}
+
+.biomarker-tag.featured {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #fcd34d;
+}
+
+.explore-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.explore-btn:hover {
+    background: #2563eb;
+}
+
+/* Featured Biomarkers */
+.featured-biomarkers {
+    margin-bottom: 3rem;
+}
+
+.featured-biomarkers h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #1e293b;
+}
+
+.biomarker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.biomarker-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s;
+}
+
+.biomarker-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.biomarker-card.featured {
+    border: 2px solid #fcd34d;
+    background: linear-gradient(135deg, #fffbeb 0%, white 100%);
+}
+
+.biomarker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.biomarker-header h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.biomarker-badges {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.badge.amyloid-tau {
+    background: #fecaca;
+    color: #991b1b;
+}
+
+.badge.synuclein-synaptic {
+    background: #fed7aa;
+    color: #9a3412;
+}
+
+.badge.vascular-metabolism {
+    background: #a7f3d0;
+    color: #065f46;
+}
+
+.badge.neurodegeneration {
+    background: #ddd6fe;
+    color: #5b21b6;
+}
+
+.badge.inflammation {
+    background: #bae6fd;
+    color: #0c4a6e;
+}
+
+.badge.high-confidence {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge.genetic-risk {
+    background: #fde68a;
+    color: #92400e;
+}
+
+.biomarker-info {
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.biomarker-info p {
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.biomarker-diseases {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.disease-tag {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.detail-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: #1e40af;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.detail-btn:hover {
+    background: #1e3a8a;
+}
+
+/* All Biomarkers Table */
+.all-biomarkers {
+    margin-bottom: 3rem;
+}
+
+.biomarkers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.biomarkers-header h2 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: #1e293b;
+}
+
+.biomarkers-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.table-container {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+}
+
+#biomarkersTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#biomarkersTable th {
+    background: #f8fafc;
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 2px solid #e2e8f0;
+    font-size: 0.9rem;
+}
+
+#biomarkersTable td {
+    padding: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.9rem;
+}
+
+#biomarkersTable tr:hover {
+    background: #f8fafc;
+}
+
+.table-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-right: 0.25rem;
+}
+
+.table-btn {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.table-btn:hover {
+    background: #2563eb;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 16px;
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+    padding: 2rem 2rem 1rem 2rem;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 1.5rem;
+    color: #1e293b;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #64748b;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.modal-close:hover {
+    background: #f1f5f9;
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .app-container {
+        padding: 0 15px;
+    }
+    
+    .header-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    .header-nav {
+        justify-content: center;
+    }
+    
+    .header-brand {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .logo-section h1,
+    .brand-text h1 {
+        font-size: 1.3rem;
+    }
+    
+    .subtitle {
+        font-size: 0.8rem;
+    }
+    
+    .company-logo {
+        height: 32px;
+    }
+    
+    .search-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search-container {
+        min-width: auto;
+    }
+    
+    .filter-container {
+        justify-content: center;
+    }
+    
+    .category-grid,
+    .biomarker-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        margin: 10px;
+        max-height: 95vh;
+    }
+    
+    .modal-header,
+    .modal-body {
+        padding: 1.5rem;
+    }
+    
+    .filter-groups {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .biomarker-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .biomarker-badges {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+/* Biomarker Detail Modal Styles */
+.biomarker-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.detail-section {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid #e2e8f0;
+}
+
+.detail-section h3 {
+    color: #1e293b;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #3b82f6;
+    padding-bottom: 0.5rem;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.detail-item label {
+    font-weight: 600;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.detail-item span {
+    color: #1e293b;
+}
+
+.detail-item a {
+    color: #3b82f6;
+    text-decoration: none;
+}
+
+.detail-item a:hover {
+    text-decoration: underline;
+}
+
+.therapeutic-yes {
+    color: #059669;
+    font-weight: 600;
+}
+
+.therapeutic-no {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.disease-tags-detail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.disease-tag-large {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 0.5rem 1rem;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.pathway-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.pathway-tag {
+    background: #ecfdf5;
+    color: #047857;
+    padding: 0.5rem 1rem;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.confidence-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.confidence-indicator.high {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.confidence-indicator.medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.confidence-indicator.low {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.confidence-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Publications Section Styles */
+.publications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.publication-item {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: all 0.2s ease;
+}
+
+.publication-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #3b82f6;
+}
+
+.publication-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.publication-title {
+    color: #1e293b;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+    flex: 1;
+}
+
+.publication-year {
+    background: #3b82f6;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.publication-authors {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    font-style: italic;
+}
+
+.publication-journal {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    color: #059669;
+    font-size: 0.9rem;
+}
+
+.publication-journal i {
+    color: #059669;
+}
+
+.publication-abstract {
+    color: #475569;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    background: #f8fafc;
+    padding: 0.75rem;
+    border-radius: 6px;
+    border-left: 3px solid #3b82f6;
+}
+
+.publication-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.publication-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #3b82f6;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border: 1px solid #3b82f6;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.publication-link:hover {
+    background: #3b82f6;
+    color: white;
+    text-decoration: none;
+}
+
+.publication-link i {
+    font-size: 0.8rem;
+}
+
+.publications-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: #fef9e7;
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #92400e;
+}
+
+.publications-note i {
+    color: #f59e0b;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+}
+
+/* Responsive adjustments for publications */
+@media (max-width: 768px) {
+    .publication-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .publication-year {
+        align-self: flex-start;
+    }
+    
+    .publication-links {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .publication-link {
+        justify-content: center;
+    }
+    
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .publications-note {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .detail-section {
+        padding: 1rem;
+    }
+    
+    .publication-item {
+        padding: 1rem;
+    }
+    
+    .disease-tags-detail,
+    .pathway-tags {
+        flex-direction: column;
+    }
+    
+    /* Responsive adjustments for text hotspots */
+    .text-hotspot {
+        min-width: 60px;
+        min-height: 28px;
+        padding: 4px 8px;
+    }
+    
+    .hotspot-text {
+        font-size: 0.65rem;
+    }
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathology Deep Dive - NULISAseq™ CNS Disease Panel 120</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pathology-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <header class="pathology-header">
+            <div class="nav-container">
+                <button class="back-btn" onclick="window.history.back()">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Panel Overview
+                </button>
+                <div class="breadcrumb">
+                    <span>NULISAseq™ CNS Panel 120</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span id="currentPathology">Pathology Category</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Pathology Category Selection -->
+        <section class="pathology-selector">
+            <div class="selector-tabs">
+                <button class="tab-btn active" data-pathology="amyloid-tau">
+                    <i class="fas fa-brain"></i>
+                    Amyloid & Tau
+                </button>
+                <button class="tab-btn" data-pathology="synuclein-synaptic">
+                    <i class="fas fa-project-diagram"></i>
+                    Synuclein & Synaptic
+                </button>
+                <button class="tab-btn" data-pathology="vascular-metabolism">
+                    <i class="fas fa-heart-pulse"></i>
+                    Vascular & Metabolism
+                </button>
+                <button class="tab-btn" data-pathology="neurodegeneration">
+                    <i class="fas fa-microscope"></i>
+                    Neurodegeneration
+                </button>
+                <button class="tab-btn" data-pathology="inflammation">
+                    <i class="fas fa-fire"></i>
+                    Inflammation
+                </button>
+            </div>
+        </section>
+
+        <!-- Pathology Overview -->
+        <section class="pathology-overview" id="pathologyOverview">
+            <!-- Content will be populated by JavaScript -->
+        </section>
+
+        <!-- Disease Association Network -->
+        <section class="disease-network">
+            <h2>Disease Association Network</h2>
+            <div class="network-container">
+                <div class="network-visualization" id="diseaseNetwork">
+                    <!-- Interactive network will be rendered here -->
+                    <div class="network-placeholder">
+                        <i class="fas fa-project-diagram"></i>
+                        <p>Interactive disease-biomarker network visualization</p>
+                        <small>Click on nodes to explore connections</small>
+                    </div>
+                </div>
+                <div class="network-legend">
+                    <h4>Legend</h4>
+                    <div class="legend-item">
+                        <div class="legend-dot biomarker-node"></div>
+                        <span>Biomarkers</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot disease-node"></div>
+                        <span>Diseases</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-line strong-connection"></div>
+                        <span>Strong Association</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-line weak-connection"></div>
+                        <span>Moderate Association</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Biomarker Relationships Matrix -->
+        <section class="biomarker-relationships">
+            <h2>Biomarker Interaction Matrix</h2>
+            <div class="matrix-container">
+                <div class="matrix-controls">
+                    <select id="relationshipType">
+                        <option value="all">All Relationships</option>
+                        <option value="pathway">Pathway Interactions</option>
+                        <option value="disease">Disease Co-occurrence</option>
+                        <option value="functional">Functional Relationships</option>
+                    </select>
+                </div>
+                <div class="interaction-matrix" id="interactionMatrix">
+                    <!-- Matrix will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Pathway Analysis -->
+        <section class="pathway-analysis">
+            <h2>Pathway Analysis</h2>
+            <div class="pathway-grid" id="pathwayGrid">
+                <!-- Pathway cards will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Clinical Context -->
+        <section class="clinical-context">
+            <h2>Clinical Context & Applications</h2>
+            <div class="context-grid" id="clinicalContextGrid">
+                <!-- Clinical context cards will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Related Publications -->
+        <section class="publications">
+            <h2>Key Publications & Evidence</h2>
+            <div class="publications-grid" id="publicationsGrid">
+                <!-- Publications will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Biomarker Detail Modal (same as main page) -->
+        <div class="modal" id="biomarkerModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalBiomarkerName"></h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBiomarkerContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="pathology-script.js"></script>
+</body>
+</html>

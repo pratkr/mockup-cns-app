@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NULISA™ CNS Disease Panel 120 - Biomarker Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <img src="https://alamarbio.com/wp-content/uploads/2020/10/AlamarDropLogo_4c.png" alt="Alamar Biosciences" class="company-logo">
+                    <button class="back-to-navigator" onclick="window.location.href='panel-navigator.html'">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Panel Navigator
+                    </button>
+                </div>
+                <div class="header-center">
+                    <div class="brand-text">
+                        <h1>NULISA™ CNS Disease Panel 120</h1>
+                        <p class="subtitle">120+ Biomarkers • 5 Pathways • 25μL Sample • ~98% Plasma Detection</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Interactive Neuron Diagram -->
+        <section class="neuron-diagram-section">
+            <h2>Subcellular Biomarker Associations</h2>
+            <div class="neuron-container-full">
+                <div class="neuron-image-full">
+                    <img src="https://www.edmap.et/wp-content/uploads/2022/11/bio.png" alt="Neuron Diagram" id="neuronImage">
+                    
+                    <!-- Interactive pathology hotspots - spread along center horizontal line -->
+                    <div class="hotspot pathology-hotspot text-hotspot" data-pathology="protein-aggregation" style="top: 40%; left: 25%;">
+                        <span class="hotspot-text">Protein Aggregation</span>
+                    </div>
+                    
+                    <div class="hotspot pathology-hotspot text-hotspot" data-pathology="synaptic-defects" style="top: 55%; left: 25%;">
+                        <span class="hotspot-text">Synaptic Defects</span>
+                    </div>
+                    
+                    <div class="hotspot pathology-hotspot text-hotspot" data-pathology="proteostasis" style="top: 58%; left: 35%;">
+                        <span class="hotspot-text">Proteostasis</span>
+                    </div>
+                    
+                    <div class="hotspot pathology-hotspot text-hotspot" data-pathology="cytoskeletal" style="top: 60%; left: 55%;">
+                        <span class="hotspot-text">Cytoskeletal</span>
+                    </div>
+                    
+                    <div class="hotspot pathology-hotspot text-hotspot" data-pathology="energy-homeostasis" style="top: 57%; left: 65%;">
+                        <span class="hotspot-text">Energy</span>
+                    </div>
+                    
+                    <div class="hotspot pathology-hotspot text-hotspot" data-pathology="dna-rna-defects" style="top: 38%; left: 75%;">
+                        <span class="hotspot-text">DNA/RNA</span>
+                    </div>
+                    
+                    <div class="hotspot pathology-hotspot text-hotspot" data-pathology="inflammation" style="top: 40%; left: 15%;">
+                        <span class="hotspot-text">Inflammation</span>
+                    </div>
+                    
+                    <div class="hotspot pathology-hotspot text-hotspot" data-pathology="cell-death" style="top: 38%; left: 85%;">
+                        <span class="hotspot-text">Cell Death</span>
+                    </div>
+                </div>
+                
+                <div class="neuron-instructions">
+                    <h4>Click on pathology regions to explore NDD pathways and associated biomarkers</h4>
+                    <p>This interactive diagram shows the 8 key hallmarks of neurodegeneration and their associated biomarkers from the NULISA™ CNS Disease Panel 120.</p>
+                </div>
+                
+                <!-- Pathology Info Panel -->
+                <div class="pathology-info-panel" id="pathologyInfoPanel">
+                    <div class="info-content" id="pathologyInfoContent">
+                        <!-- Content will be populated by JavaScript when pathology is selected -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Search and Filter Bar -->
+        <section class="search-filter-bar">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search biomarkers (e.g., pTau-217, GFAP, APOE)...">
+            </div>
+            <div class="filter-container">
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="amyloid-tau">Amyloid & Tau Pathologies</option>
+                    <option value="synuclein-synaptic">Synuclein & Synaptic</option>
+                    <option value="vascular-metabolism">Vascular & Metabolism</option>
+                    <option value="neurodegeneration">Neurodegeneration</option>
+                    <option value="inflammation">Inflammation</option>
+                </select>
+                <button class="filter-toggle" id="advancedFilters">
+                    <i class="fas fa-filter"></i> Advanced Filters
+                </button>
+            </div>
+        </section>
+
+        <!-- Advanced Filters Panel (Hidden by default) -->
+        <section class="advanced-filters" id="advancedFiltersPanel" style="display: none;">
+            <div class="filter-groups">
+                <div class="filter-group">
+                    <label>Disease Association</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="alzheimer"> Alzheimer's Disease</label>
+                        <label><input type="checkbox" value="parkinson"> Parkinson's Disease</label>
+                        <label><input type="checkbox" value="als"> ALS</label>
+                        <label><input type="checkbox" value="frontotemporal"> Frontotemporal Dementia</label>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label>Secretome Location</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="plasma"> Plasma</label>
+                        <label><input type="checkbox" value="csf"> CSF</label>
+                        <label><input type="checkbox" value="brain"> Brain-Derived</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- All Biomarkers Table -->
+            <section class="all-biomarkers">
+                <div class="biomarkers-header">
+                    <h2>Complete Biomarker List</h2>
+                    <div class="biomarkers-actions">
+                        <button class="action-btn secondary" id="exportData">
+                            <i class="fas fa-file-export"></i>
+                            Export Data
+                        </button>
+                        <button class="action-btn download-annotations" id="downloadAnnotations">
+                            <i class="fas fa-download"></i>
+                            Download Annotations
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="biomarkersTable">
+                        <thead>
+                            <tr>
+                                <th>Biomarker</th>
+                                <th>Gene</th>
+                                <th>Category</th>
+                                <th>Function</th>
+                                <th>Disease Association</th>
+                                <th>Location</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="biomarkersTableBody">
+                            <!-- Table content will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Biomarker Detail Modal -->
+        <div class="modal" id="biomarkerModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalBiomarkerName"></h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBiomarkerContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
